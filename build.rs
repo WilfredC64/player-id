@@ -17,11 +17,17 @@ fn main() {
 
 fn copy_config_to_build_folder() {
     let out_dir = env::var("OUT_DIR").unwrap();
-    let build_folder_root = Path::new(&out_dir).parent().unwrap().parent().unwrap().parent().unwrap();
+    let profile_dir = Path::new(&out_dir)
+        .ancestors()
+        .find(|path| path.ends_with("build"))
+        .and_then(Path::parent)
+        .unwrap_or_else(|| panic!("Cannot locate the profile directory from OUT_DIR: {out_dir}"));
 
-    if build_folder_root.exists() {
-        let _ = fs::copy("./config/sidid.cfg", build_folder_root.join("sidid.cfg").to_str().unwrap());
-        let _ = fs::copy("./config/tedid.cfg", build_folder_root.join("tedid.cfg").to_str().unwrap());
-        let _ = fs::copy("./config/sidid.nfo", build_folder_root.join("sidid.nfo").to_str().unwrap());
+    for name in ["sidid.cfg", "tedid.cfg", "sidid.nfo"] {
+        let source = Path::new("config").join(name);
+        let destination = profile_dir.join(name);
+        fs::copy(&source, &destination).unwrap_or_else(|error| {
+            panic!("Cannot copy {} to {}: {error}", source.display(), destination.display());
+        });
     }
 }
