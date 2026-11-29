@@ -571,6 +571,13 @@ GoatTracker_V2/Mini2
    AUTHOR: Lasse Öörni (Cadaver)
  RELEASED: 2021 Covert Bitops
 
+(GoatFM)
+     NAME: GoatFM
+   AUTHOR: Mr.Mouse
+ RELEASED: 2026 XeNTaX
+REFERENCE: https://www.xentax.org/index.php/goatfm
+  COMMENT: GoatTracker V2 fork with an FM-YAM (OPL2) playback routine
+
 GRG
    AUTHOR: Glenn Rune Gallefoss (GRG)
 
@@ -1369,6 +1376,11 @@ REFERENCE: https://csdb.dk/release/?id=199203
 Sidbang64_2/Warp8
    AUTHOR: Sebastian Abel (Warp8)
   COMMENT: Probably an internal/unpublished version
+
+SidBase
+   AUTHOR: Kenneth Mutka (Slaygon)
+ RELEASED: 2026 Slaygon
+REFERENCE: https://sidbase.music/
 
 SidFactory/Laxity
    AUTHOR: Thomas Egeskov Petersen (Laxity)
